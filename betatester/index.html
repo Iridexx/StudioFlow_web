@@ -3,141 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StudioFlow · Diventa betatester</title>
+<title>StudioFlow 365 · Diventa betatester</title>
 <meta name="description" content="Prova StudioFlow nel tuo studio tecnico, gratis per 12 mesi: cerchiamo pochi studi che lo usino davvero e ci dicano cosa non va.">
+<meta property="og:title" content="StudioFlow 365 · Diventa betatester">
+<meta property="og:description" content="Prova StudioFlow nel tuo studio tecnico, gratis per 12 mesi: cerchiamo pochi studi che lo usino davvero e ci dicano cosa non va.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://studioflow365.it/img/anteprima-link.png">
+<meta name="theme-color" content="#111a2b">
+<link rel="icon" href="../assets/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/sito.css">
+<script src="../assets/sito.js"></script>
 <!--
   Indirizzo del server della prova (Tailscale Funnel), dove il modulo manda la richiesta. Vuoto = le
   richieste non sono ancora aperte e il modulo non si mostra. Il server accetta le richieste solo dai
   siti scritti in StudioFlow → Impostazioni → Server → Inviti alla prova.
 -->
 <meta name="studioflow-prova" content="">
-<!--
-  Pagina «Diventa betatester» (piano betatester B-4, anteprima approvata il 23/11/2026). Nessuno
-  script, font o statistica di terzi: l'unico script è qui sotto e manda il modulo al server della prova.
--->
-<style>
-  :root {
-    --bg: #f5f8fd; --grid: rgba(37,99,235,.07); --grid-strong: rgba(37,99,235,.12);
-    --card: #ffffff; --line: #dbe3f0; --text: #0f172a; --muted: #55657e;
-    --accent: #2563eb; --accent-2: #1559d6; --accent-soft: #e3ecfd;
-    --ok: #047857; --ok-soft: #ecfdf5; --warn: #92400e; --warn-soft: #fffbeb; --err: #b91c1c; --err-soft: #fef2f2;
-  }
-  :root[data-theme="scuro"] {
-    --bg: #070c18; --grid: rgba(96,165,250,.06); --grid-strong: rgba(96,165,250,.11);
-    --card: #111a2c; --line: #22304a; --text: #eef2f7; --muted: #94a3b8;
-    --accent: #4c9dff; --accent-2: #2b7fff; --accent-soft: #172a4a;
-    --ok: #34d399; --ok-soft: #052e1f; --warn: #fbbf24; --warn-soft: #2a1f05; --err: #f87171; --err-soft: #2a0f12;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: var(--text); background: var(--bg); line-height: 1.5; }
-  a { color: inherit; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-  .paper {
-    background-image:
-      linear-gradient(var(--grid-strong) 1px, transparent 1px), linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px),
-      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
-  }
-  header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px);
-    background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
-  .nav { display: flex; align-items: center; gap: 28px; height: 68px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -.02em; text-decoration: none; }
-  .logo svg { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
-  .nav nav { display: flex; gap: 24px; font-size: 15px; color: var(--muted); }
-  .nav nav a { text-decoration: none; } .nav nav a:hover, .nav nav a.on { color: var(--accent); }
-  .nav nav a.on { font-weight: 600; }
-  .hero { padding: 56px 0 40px; }
-  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
-  .pill { display: inline-flex; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 13px; }
-  h1 { font-size: 46px; line-height: 1.08; letter-spacing: -.03em; margin: 14px 0 16px; }
-  h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { font-size: 18px; color: var(--muted); margin: 0 0 26px; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
-  .card h2, .card h3 { margin: 0 0 6px; font-size: 17px; }
-  .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
-  .card li { margin: 4px 0; }
-  form.card { padding: 24px; box-shadow: 0 40px 80px -50px rgba(15,23,42,.45); }
-  .sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  label.f { display: block; font-size: 13px; font-weight: 600; }
-  label.f span { display: block; margin-bottom: 4px; }
-  input, select { width: 100%; font: inherit; font-size: 15px; color: var(--text); background: var(--card); border: 1px solid var(--line);
-    border-radius: 10px; padding: 9px 12px; }
-  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-  .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
-  .check input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
-  .hint { color: var(--muted); font-size: 13px; }
-  button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 12px 20px; background: var(--accent); color: #fff; cursor: pointer;
-    box-shadow: 0 10px 24px -10px var(--accent); }
-  button[disabled] { opacity: .6; cursor: progress; }
-  .msg { border-radius: 12px; padding: 14px 16px; font-size: 15px; margin-top: 14px; }
-  .msg.ok { background: var(--ok-soft); color: var(--ok); }
-  .msg.warn { background: var(--warn-soft); color: var(--warn); }
-  .msg.err { background: var(--err-soft); color: var(--err); }
-  .msg b { color: inherit; }
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 8px 0 72px; }
-  .steps .n { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-  .steps b { display: block; margin: 10px 0 4px; }
-  .steps p { margin: 0; color: var(--muted); font-size: 14px; }
-  .spam { color: var(--muted); font-size: 13px; margin: -48px 0 64px; max-width: 820px; }
-  footer { border-top: 1px solid var(--line); padding: 28px 0 36px; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-  footer nav { margin-left: auto; display: flex; gap: 20px; }
-  @media (max-width: 960px) {
-    .hero .wrap, .two, .steps { grid-template-columns: 1fr; }
-    .nav nav { display: none; }
-    h1 { font-size: 36px; }
-    .spam { margin-top: -40px; }
-  }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } footer nav { margin-left: 0; } }
-</style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="../">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b7fff"/><stop offset="1" stop-color="#1559d6"/></linearGradient><linearGradient id="r" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c9dff"/><stop offset="1" stop-color="#1f6fef"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f0fd"/><stop offset="1" stop-color="#b9cff5"/></linearGradient></defs><rect width="40" height="40" rx="9" fill="#0f172a"/><path d="M9.4 10.6 L17.4 8.9 L14.2 19.4 L8.4 25.2 Z" fill="url(#l)" stroke="url(#l)" stroke-width="1.4" stroke-linejoin="round"/><path d="M23.4 6 L30.2 6.4 L21 19.6 L16.2 18.9 L17.8 13.6 Z" fill="url(#r)" stroke="url(#r)" stroke-width="1.4" stroke-linejoin="round"/><path d="M23.2 18 L30.4 17 L30.4 28.2 L28.8 30 L8.6 30 L12.6 24 L21.8 22.2 Z" fill="url(#b)" stroke="url(#b)" stroke-width="1.4" stroke-linejoin="round"/></svg>
-      StudioFlow
-    </a>
-    <nav><a href="../#funzioni">Funzioni</a><a href="../#ufficio">I dati in ufficio</a><a class="on" href="./">Diventa betatester</a></nav>
-  </div>
+<div class="page">
+<div class="ruler r-t" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+<div class="ruler r-b" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+<div class="ruler r-l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+<div class="ruler r-r" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+<div class="inner">
+<p class="beta mono"><b>Beta</b> StudioFlow è in sviluppo e non è in vendita. Si prova solo su invito: ogni richiesta la approviamo a mano.</p>
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b7fff"/><stop offset="1" stop-color="#1559d6"/></linearGradient><linearGradient id="r" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c9dff"/><stop offset="1" stop-color="#1f6fef"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f0fd"/><stop offset="1" stop-color="#b9cff5"/></linearGradient></defs><rect width="40" height="40" rx="9" fill="#0f172a"/><path d="M9.4 10.6 L17.4 8.9 L14.2 19.4 L8.4 25.2 Z" fill="url(#l)" stroke="url(#l)" stroke-width="1.4" stroke-linejoin="round"/><path d="M23.4 6 L30.2 6.4 L21 19.6 L16.2 18.9 L17.8 13.6 Z" fill="url(#r)" stroke="url(#r)" stroke-width="1.4" stroke-linejoin="round"/><path d="M23.2 18 L30.4 17 L30.4 28.2 L28.8 30 L8.6 30 L12.6 24 L21.8 22.2 Z" fill="url(#b)" stroke="url(#b)" stroke-width="1.4" stroke-linejoin="round"/></svg>StudioFlow <em>365</em></a>
+  <button class="apri" type="button" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="menu" aria-label="Menu">
+    <a href="../#funzioni">Funzioni</a><a href="../#come-funziona">Come funziona</a><a href="../novita/">Novità</a><a href="../#prova">Prova gratuita</a><a href="../#contatti">Contatti</a><a class="btn-m" href="../betatester/">Chiedi l'invito →</a>
+  </nav>
+  <button class="tema" type="button" aria-label="Cambia tema chiaro/scuro" title="Tema chiaro/scuro"><span class="luna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="sole"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button>
+  <a class="btn p" href="../betatester/">Chiedi l'invito</a>
 </header>
 
-<section class="hero paper">
-  <div class="wrap">
-    <div>
-      <span class="pill">Prova gratuita · 12 mesi · 10 studi</span>
-      <h1>Prova StudioFlow nel tuo studio, <em>prima di tutti</em></h1>
-      <p class="lead">Cerchiamo pochi studi tecnici (geometri, architetti, ingegneri, topografi) che usino StudioFlow nel lavoro di tutti i giorni e ci dicano cosa non va. Lavori dal browser, senza installare niente: il tuo studio è separato da tutti gli altri.</p>
-      <div class="two">
-        <div class="card">
-          <h2>Cosa ricevi</h2>
-          <ul>
-            <li>StudioFlow completo, gratis per 12 mesi</li>
-            <li>Assistenza dal Supporto, risposta entro 2 giorni lavorativi</li>
-            <li>Le novità per primo, con i video</li>
-            <li>Alla fine ti porti via il tuo studio in un file</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h2>Cosa ti chiediamo</h2>
-          <ul>
-            <li>Usarlo davvero, almeno un'ora a settimana</li>
-            <li>Segnalare errori e idee dal Supporto</li>
-            <li>Un questionario di 2 minuti ogni mese</li>
-            <li>Accettare le condizioni della prova e l'accordo sui dati</li>
-          </ul>
-        </div>
-      </div>
+<main>
+<section class="trial row">
+  <div>
+    <p class="k mono">Diventa betatester · 12 mesi · 10 studi</p>
+    <h1>Prova StudioFlow nel tuo studio, prima di tutti.</h1>
+    <p class="lead">StudioFlow è in beta: è ancora in sviluppo e non si vende. Cerchiamo pochi studi tecnici che lo usino nel lavoro di tutti i giorni e ci dicano cosa non va. Lo usi online, dal browser, senza installare niente sui tuoi computer; il tuo studio è separato da tutti gli altri e gli archivi dell'ufficio restano sul tuo PC.</p>
+    <div class="cells c2" style="border:1px solid var(--ink)">
+      <div class="cell last-row"><h3>Cosa ricevi</h3><ul class="list"><li>StudioFlow completo, gratis per 12 mesi</li><li>Assistenza dal Supporto, entro 2 giorni lavorativi</li><li>Le novità prima di tutti, con i video</li><li>Alla fine ti porti via il tuo studio in un file</li></ul></div>
+      <div class="cell last-row"><h3>Cosa ti chiediamo</h3><ul class="list"><li>Usarlo davvero, almeno un'ora a settimana</li><li>Segnalare errori e idee dal Supporto</li><li>Un questionario di 2 minuti ogni mese</li><li>Accettare le condizioni della prova e l'accordo sui dati</li></ul></div>
     </div>
-
-    <form class="card" id="richiesta" novalidate>
-      <h2>Chiedi il tuo invito</h2>
-      <p class="sub">Leggiamo ogni richiesta a mano. Se c'è posto ricevi per email il tuo codice personale.</p>
+  </div>
+  <form class="form" id="richiesta" novalidate>
+      <p class="k mono">Modulo · richiesta di invito</p><h2>Chiedi il tuo invito</h2>
+      <p class="mut" style="margin:0 0 18px">Leggiamo ogni richiesta a mano. Se c'è posto ricevi per email il tuo codice personale.</p>
+      <div id="esito" role="status" aria-live="polite"></div>
       <div id="campi">
         <div class="grid">
           <label class="f"><span>Nome e cognome *</span><input name="name" required maxlength="120" autocomplete="name"></label>
@@ -162,40 +78,20 @@
         <!-- Casella trappola: la compilano solo i programmi automatici -->
         <div class="trap" aria-hidden="true"><label>Sito web <input name="website" tabindex="-1" autocomplete="off"></label></div>
         <label class="check"><input type="checkbox" name="privacy" required> <span>Ho letto l'<a href="../privacy/#prova">informativa privacy</a> per chi chiede l'invito *</span></label>
-        <div class="row">
-          <span class="hint">Niente link nei campi, niente pubblicità.</span>
+        <div class="send">
+          <span class="mut" style="font-size:13px">Niente link nei campi, niente pubblicità.</span>
           <button type="submit" id="manda">Manda la richiesta</button>
         </div>
       </div>
-      <div id="esito" role="status" aria-live="polite"></div>
     </form>
-  </div>
 </section>
-
-<section>
-  <div class="wrap">
-    <div class="steps">
-      <div class="card"><span class="n">1</span><b>Mandi la richiesta</b><p>Da questa pagina. Ti arriva subito un'email di conferma.</p></div>
-      <div class="card"><span class="n">2</span><b>Ti mandiamo l'invito</b><p>Un codice personale, valido 14 giorni. Se i posti sono pieni resti in lista d'attesa.</p></div>
-      <div class="card"><span class="n">3</span><b>Crei il tuo studio</b><p>Accesso, condizioni, telefono per la verifica in due passaggi, studio vuoto o con dati di esempio.</p></div>
-      <div class="card"><span class="n">4</span><b>Lavori e ci dici</b><p>Dal browser, ovunque. Segnalazioni dal Supporto, questionario una volta al mese.</p></div>
-    </div>
-    <p class="spam">Contro lo spam: una casella nascosta che compilano solo i programmi automatici, al massimo 3 richieste al giorno dallo stesso indirizzo, niente link nei campi, e ogni richiesta la leggiamo a mano.</p>
-  </div>
+<section class="split row">
+  <aside><p class="k mono">Sequenza</p><h2>Come si entra.</h2><p>Ogni richiesta la leggiamo e la approviamo a mano: i posti sono pochi.</p></aside>
+  <div class="cells c4 steps"><div class="cell last-row"><div class="num">1</div><h3 style="margin-top:16px">Mandi la richiesta</h3><p>Da questa pagina. Ti arriva subito un'email di conferma.</p></div><div class="cell last-row"><div class="num">2</div><h3 style="margin-top:16px">Ti mandiamo l'invito</h3><p>Un codice personale valido 14 giorni. Se i posti sono pieni resti in lista d'attesa e ti scriviamo noi.</p></div><div class="cell last-row"><div class="num">3</div><h3 style="margin-top:16px">Crei il tuo studio</h3><p>Accetti le condizioni, metti il telefono per l'accesso sicuro e scegli: studio vuoto o con dati di esempio.</p></div><div class="cell last-row"><div class="num">4</div><h3 style="margin-top:16px">Lavori e ci dici</h3><p>Dal browser, da dove vuoi. Segnalazioni dal Supporto e un questionario al mese.</p></div></div>
 </section>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 StudioFlow · Il gestionale per gli studi tecnici</span>
-    <nav><a href="../">Home</a><a href="../privacy/">Informativa privacy</a></nav>
-  </div>
-</footer>
-
+</main>
 <script>
-  const tema = new URLSearchParams(location.search).get("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "scuro" : "chiaro");
-  document.documentElement.dataset.theme = tema;
-
-  const server = (document.querySelector('meta[name="studioflow-prova"]').content || "").replace(/\/+$/, "");
+  const server = (document.querySelector('meta[name="studioflow-prova"]').content || window.SF_SERVER || "").replace(/\/+$/, "");
   const form = document.getElementById("richiesta");
   const campi = document.getElementById("campi");
   const esito = document.getElementById("esito");
@@ -208,8 +104,10 @@
   }
 
   if (!server) {
-    campi.hidden = true;
-    mostra("warn", "<b>Le richieste si aprono a breve.</b> Torna su questa pagina tra qualche giorno.");
+    // Richieste non ancora aperte: il modulo si vede, spento, così si sa cosa verrà chiesto
+    campi.querySelectorAll("input, select, button").forEach((el) => { el.disabled = true; });
+    campi.style.opacity = ".5";
+    mostra("warn", '<b>Le richieste si aprono a breve.</b> Torna su questa pagina tra qualche giorno, oppure scrivici a <a href="mailto:info@studioflow365.it">info@studioflow365.it</a>.');
   }
 
   form.addEventListener("submit", async (e) => {
@@ -249,5 +147,13 @@
     }
   });
 </script>
+<footer class="cart" id="contatti">
+  <div><small>Progetto</small><b>StudioFlow 365 · il gestionale dello studio tecnico</b></div>
+  <div><small>Contatti</small><b><a href="mailto:info@studioflow365.it">info@studioflow365.it</a></b></div>
+  <div><small>Altre tavole</small><nav><a href="../">Home</a><a href="../betatester/">Diventa betatester</a><a href="../privacy/">Privacy</a><a href="../privacy/#google">Collegamento Google</a></nav></div>
+  <div><small>Tavola · data</small><b>02 · Betatester · © 2026</b></div>
+</footer>
+</div>
+</div>
 </body>
 </html>

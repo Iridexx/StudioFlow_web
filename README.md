@@ -3,12 +3,20 @@
 Sito pubblico di StudioFlow, pubblicato con GitHub Pages su https://studioflow365.it (file `CNAME`;
 i DNS sono su Cloudflare: record A di GitHub Pages su `@` e CNAME `www`, tutti «DNS only»):
 
-- `index.html`: landing page;
-- `privacy/`: informativa privacy, compreso il collegamento con gli account Google e la richiesta di
-  invito alla prova (`#prova`);
+- `index.html`: home. Tra `<!-- novita:inizio -->` e `<!-- novita:fine -->` StudioFlow scrive il
+  riquadro «Ultime novità»: non scrivere a mano lì dentro;
+- `novita/`: pagina Novità. La scrive StudioFlow (Impostazioni → Server → Sito pubblico) quando
+  l'amministratore convalida una novità: `novita/index.html`, `novita/<nome>/index.html`,
+  `novita/img/`, `novita/video/` e `novita.xml` (feed RSS). I modelli sono in `novita/_modelli/` (vedi il LEGGIMI):
+  per cambiare la grafica delle novità si cambiano i modelli, non le pagine generate;
+- `assets/`: `sito.css` (grafica comune, tema chiaro e scuro), `sito.js` (tema, menu del telefono,
+  filtri delle novità, casella «Avvisami delle novità»), `icona.svg`. In `sito.js`,
+  `window.SF_SERVER` è l'indirizzo pubblico del server di StudioFlow (vuoto = moduli spenti);
+- `privacy/`: informativa privacy, compreso il collegamento con gli account Google, la richiesta di
+  invito alla prova (`#prova`) e gli avvisi delle novità (`#novita`);
 - `betatester/`: pagina «Diventa betatester» con il modulo di richiesta. Il modulo manda i dati al
-  server della prova (indirizzo nel `<meta name="studioflow-prova">` della pagina; vuoto = richieste
-  non ancora aperte), che li accetta solo dai siti scritti in StudioFlow → Impostazioni → Server →
+  server della prova (indirizzo nel `<meta name="studioflow-prova">` della pagina oppure in
+  `window.SF_SERVER`; vuoti = richieste non ancora aperte), che li accetta solo dai siti scritti in StudioFlow → Impostazioni → Server →
   Inviti alla prova. Contro lo spam: casella trappola, niente link, 3 richieste al giorno dallo
   stesso indirizzo; ogni richiesta si accetta a mano;
 - `google/ritorno/`: pagina di ritorno del collegamento con Google (OAuth). Rimanda il browser al
@@ -20,5 +28,5 @@ Il piano è in `docs/PIANO_INTEGRAZIONE_GOOGLE.md` del repository di StudioFlow 
 ## Regole
 
 - Repository pubblico: mai chiavi, password, client secret o dati di clienti.
-- Nessuno script, font o statistica di terzi (l'unico script nostro è il modulo di betatester/).
+- Nessuno script, font o statistica di terzi (gli unici script sono i nostri: `assets/sito.js` e il modulo di betatester/).
 - Modifiche solo tramite pull request approvata.
