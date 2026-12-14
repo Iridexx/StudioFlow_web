@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Da una tavola PDF a un DXF, sapendo se il PDF è vettoriale o raster · StudioFlow 365</title>
-<meta name="description" content="Le linee vere escono con le misure esatte, le scansioni passano a Tavole d'archivio">
-<meta property="og:title" content="Da una tavola PDF a un DXF, sapendo se il PDF è vettoriale o raster · StudioFlow 365">
-<meta property="og:description" content="Le linee vere escono con le misure esatte, le scansioni passano a Tavole d'archivio">
+<title>{{titolo_pagina}} · StudioFlow 365</title>
+<meta name="description" content="{{descrizione}}">
+<meta property="og:title" content="{{titolo_pagina}} · StudioFlow 365">
+<meta property="og:description" content="{{descrizione}}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
-<meta property="og:image" content="https://studioflow365.it/img/anteprima-link.png">
 <meta name="theme-color" content="#111a2b">
 <link rel="icon" href="../../assets/icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/sito.css">
 <script src="../../assets/sito.js"></script>
+<meta property="og:image" content="{{immagine_assoluta}}">
+<link rel="alternate" type="application/rss+xml" title="Novità di StudioFlow" href="../../novita.xml">
 </head>
 <body>
 <div class="page">
@@ -35,26 +36,25 @@
 
 <main class="doc-wrap row">
 <article class="doc">
-  <p class="k mono"><a href="../" style="text-decoration:none">← Novità</a> · Nuovo · Documenti</p>
-  <h1>Da una tavola PDF a un DXF, sapendo se il PDF è vettoriale o raster</h1>
-  <p class="lead">Le linee vere escono con le misure esatte, le scansioni passano a Tavole d'archivio</p>
-  <figure class="cover"><img src="../../novita/img/tavola-pdf-dxf-light.webp" data-chiaro="../../novita/img/tavola-pdf-dxf-light.webp" data-scuro="../../novita/img/tavola-pdf-dxf-dark.webp" width="960" height="540" loading="lazy" alt=""><figcaption class="mono">25 novembre 2026 · revisione 315</figcaption></figure>
-  <h2>Cosa cambia per te</h2>
-<p>Negli Strumenti PDF c'è <b>Tavola PDF → DXF</b>. Appena carichi il PDF, StudioFlow guarda tutte le pagine e ti dice com'è fatta ognuna:</p>
-<ul><li><b>Vettoriale</b>: la pagina ha le linee vere (di solito un PDF stampato da un CAD). Il DXF esce con le misure esatte del PDF: layer per colore e spessore della penna, archi e cerchi veri, scritte come testi e campiture come retini.</li><li><b>Raster</b>: la pagina è una scansione o una foto. Non ci sono linee da copiare, quindi StudioFlow te lo dice chiaramente e la apre in Tavole d'archivio, dove si ridisegna dai pixel.</li><li><b>Misto</b>: linee vere e immagini insieme (per esempio un'ortofoto). Le linee escono esatte e le immagini, se vuoi, vanno nel DXF come sfondo.</li></ul>
-<p>Mentre lavora, l'avanzamento dice sempre se sta convertendo da PDF vettoriale o da una scansione.</p>
-<h2>Come si usa</h2>
-<ol><li>Apri <b>Documenti › Strumenti PDF › Tavola PDF → DXF</b>, oppure premi l'icona del compasso su un PDF del soggetto o dell'immobile, <b>In DXF</b> nell'archivio della commessa o della pratica, o <b>Tavola PDF → DXF</b> nell'editor PDF.</li><li>Guarda il tipo di ogni pagina sotto le miniature. Togli le pagine che non ti servono.</li><li>Controlla la scala: se nel cartiglio c'è scritta, StudioFlow la legge da solo. Altrimenti premi <b>Misura una quota…</b>, clicca i due estremi di una misura che conosci e scrivi quanto è lunga.</li><li>Scegli metri, centimetri o millimetri e dove salvarlo, poi premi <b>Converti in DXF</b>.</li><li>Alla fine premi <b>Apri nel CAD</b> per lavorarci subito.</li></ol>
-<h2>Un consiglio</h2>
-<p>Se una tavola esce «Raster» ma l'hai fatta tu con il CAD, cerca il PDF originale stampato dal programma: da quello il DXF esce esatto, senza ridisegnare niente.</p>
-<h2>Cosa arriva dopo</h2>
-<p>Le scritte disegnate come linee (i caratteri dei CAD) restano linee: non diventano testi.</p>
+  <p class="k mono"><a href="../" style="text-decoration:none">← Novità</a> · {{etichetta}}</p>
+  <h1>{{titolo}}</h1>
+  <p class="lead">{{sottotitolo}}</p>
+  {{copertina}}
+  {{corpo}}
   <div class="box"><b>Vuoi provarlo nel tuo studio?</b> StudioFlow è in beta su invito: <a href="../../betatester/">chiedi l'invito alla prova</a>.</div>
 </article>
 <aside class="doc-side">
   <p class="k mono">Altre novità</p>
-  <a href="../scrivania-fatti-storico/">Le cose fatte non spariscono più</a><a href="../visura-per-immobile/">Il nuovo immobile si compila dalla visura in PDF</a><a href="../carta-intestata/">Tutte le stampe escono sulla carta intestata dello studio</a><a href="../cantieri-direzione-lavori/">Giornale dei lavori, verbali e prelievi nei cantieri</a>
+  {{altre}}
   <p style="margin-top:16px"><a class="btn" href="../">Tutte le novità</a></p>
+  <form class="iscriviti" data-iscriviti novalidate>
+  <p class="k mono">Avvisami delle novità</p>
+  <p class="mut">Ogni sabato mattina la newsletter con quello che è uscito in settimana. Ti mandiamo prima una mail per confermare; ti cancelli con un clic.</p>
+  <div class="trap" aria-hidden="true"><label>Sito web <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="iscr-row"><input type="email" name="email" required maxlength="200" placeholder="La tua email" aria-label="La tua email" autocomplete="email"><button type="submit">Avvisami</button></div>
+  <label class="check"><input type="checkbox" name="privacy" required> <span>Ho letto l'<a href="../../privacy/#novita">informativa privacy</a> per gli avvisi delle novità</span></label>
+  <div class="iscr-esito" role="status" aria-live="polite"></div>
+</form>
 </aside>
 </main>
 <footer class="cart" id="contatti">

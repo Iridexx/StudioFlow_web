@@ -91,7 +91,7 @@
 </section>
 </main>
 <script>
-  const server = (document.querySelector('meta[name="studioflow-prova"]').content || "").replace(/\/+$/, "");
+  const server = (document.querySelector('meta[name="studioflow-prova"]').content || window.SF_SERVER || "").replace(/\/+$/, "");
   const form = document.getElementById("richiesta");
   const campi = document.getElementById("campi");
   const esito = document.getElementById("esito");
