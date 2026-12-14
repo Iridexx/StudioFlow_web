@@ -246,3 +246,11 @@ input:focus, select:focus { outline: 2px solid var(--b365); outline-offset: 1px;
 .cantiere { margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--line); }
 .cantiere p { margin: 0 0 14px; font-size: 14.5px; }
 .cantiere .tag { margin: 0 0 4px; }
+.iscriviti { margin-top: 24px; padding: 18px; border: 1px solid var(--ink); background: var(--soft); }
+.iscriviti .k { margin-bottom: 6px; }
+.iscriviti p { font-size: 14px; margin: 0 0 12px; }
+.iscr-row { display: flex; flex-direction: column; gap: 8px; }
+.iscr-row button { padding: 11px 16px !important; }
+.iscr-row input { flex: 1; min-width: 0; }
+.iscr-row button { font: inherit; font-weight: 700; padding: 0 16px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+.iscriviti .check { margin-top: 10px; font-size: 13px; background: var(--paper); }
