@@ -83,10 +83,16 @@ window.SF_SERVER = "";
       var voce = e.target.closest("span[data-area]");
       if (!voce) return;
       barra.querySelectorAll("span").forEach(function (s) { s.classList.toggle("on", s === voce); });
+      if (barra.scrollWidth > barra.clientWidth) voce.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       var area = voce.dataset.area;
       document.querySelectorAll(".post[data-area]").forEach(function (p) {
         p.hidden = area !== "" && p.dataset.area !== area;
       });
+      // Se l'elenco è già scorso sotto i filtri, si torna all'inizio dei risultati.
+      var elenco = barra.nextElementSibling, alto = barra.getBoundingClientRect().bottom;
+      if (elenco && elenco.getBoundingClientRect().top < alto) {
+        window.scrollTo({ top: window.scrollY + elenco.getBoundingClientRect().top - alto, behavior: "smooth" });
+      }
     });
   }
 })();
