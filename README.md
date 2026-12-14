@@ -1,6 +1,7 @@
 # StudioFlow_web
 
-Sito pubblico di StudioFlow, pubblicato con GitHub Pages:
+Sito pubblico di StudioFlow, pubblicato con GitHub Pages su https://studioflow365.it (file `CNAME`;
+i DNS sono su Cloudflare: record A di GitHub Pages su `@` e CNAME `www`, tutti «DNS only»):
 
 - `index.html`: home. Tra `<!-- novita:inizio -->` e `<!-- novita:fine -->` StudioFlow scrive il
   riquadro «Ultime novità»: non scrivere a mano lì dentro;
