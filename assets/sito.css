@@ -11,7 +11,9 @@
   --err: #f87171; --err-soft: #2a0f12; --shadow: #1a2740;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+/* Il menu resta fermo in alto: chi arriva da un link del menu non deve finire sotto. */
+[id] { scroll-margin-top: 84px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 a { color: inherit; }
 img { max-width: 100%; height: auto; }
