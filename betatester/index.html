@@ -131,7 +131,9 @@
         campi.hidden = true;
         mostra(
           j.status === "WAITING" ? "warn" : "ok",
-          j.status === "WAITING"
+          j.status === "CONFIRM"
+            ? "<b>Controlla la tua email.</b> Ti abbiamo mandato un link per confermare l'indirizzo: la richiesta arriva solo dopo il clic. Il link vale 48 ore; se non la trovi guarda anche nello spam."
+            : j.status === "WAITING"
             ? "<b>Posti esauriti per ora.</b> La tua richiesta resta in lista d'attesa" + (j.position ? " (sei il " + j.position + "°)" : "") + ": ti scriviamo appena si libera un posto."
             : "<b>Richiesta ricevuta.</b> Ti abbiamo mandato un'email di conferma. Se c'è posto ricevi il tuo invito personale con il link per entrare.",
         );
