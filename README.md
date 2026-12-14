@@ -7,7 +7,7 @@ i DNS sono su Cloudflare: record A di GitHub Pages su `@` e CNAME `www`, tutti �
   riquadro «Ultime novità»: non scrivere a mano lì dentro;
 - `novita/`: pagina Novità. La scrive StudioFlow (Impostazioni → Server → Sito pubblico) quando
   l'amministratore convalida una novità: `novita/index.html`, `novita/<nome>/index.html`,
-  `novita/img/` e `novita.xml` (feed RSS). I modelli sono in `novita/_modelli/` (vedi il LEGGIMI):
+  `novita/img/`, `novita/video/` e `novita.xml` (feed RSS). I modelli sono in `novita/_modelli/` (vedi il LEGGIMI):
   per cambiare la grafica delle novità si cambiano i modelli, non le pagine generate;
 - `assets/`: `sito.css` (grafica comune, tema chiaro e scuro), `sito.js` (tema, menu del telefono,
   filtri delle novità, casella «Avvisami delle novità»), `icona.svg`. In `sito.js`,
