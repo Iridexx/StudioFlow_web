@@ -2,7 +2,8 @@
 // Script nostro, nessuna risorsa di terzi.
 // Indirizzo pubblico del server di StudioFlow (Cloudflare Tunnel), dove vanno il modulo della prova e
 // gli avvisi delle novità. Vuoto = i moduli si vedono spenti.
-window.SF_SERVER = "https://beta.studioflow365.it";
+// SPENTO finché il server non risponde davvero: per riaccendere scrivere "https://beta.studioflow365.it".
+window.SF_SERVER = "";
 
 (function () {
   var dalLink = new URLSearchParams(location.search).get("tema");
