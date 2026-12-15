@@ -1,8 +1,8 @@
 // Tema chiaro/scuro (dal sistema, da ?tema= o dal tasto, ricordato nel browser) e menu del telefono.
 // Script nostro, nessuna risorsa di terzi.
-// Indirizzo pubblico del server di StudioFlow (Tailscale Funnel), dove vanno il modulo della prova e
+// Indirizzo pubblico del server di StudioFlow (Cloudflare Tunnel), dove vanno il modulo della prova e
 // gli avvisi delle novità. Vuoto = i moduli si vedono spenti.
-window.SF_SERVER = "";
+window.SF_SERVER = "https://app.studioflow365.it";
 
 (function () {
   var dalLink = new URLSearchParams(location.search).get("tema");
