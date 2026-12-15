@@ -45,7 +45,7 @@ function isOfficeHost(host) {
   // Tailscale torna all'indirizzo 100.x del server, che resta privato.
   if (h.endsWith(".local")) return true;
   // Indirizzo pubblico del nostro server (Cloudflare Tunnel sul dominio di StudioFlow): il DNS è nostro.
-  if (h === "app.studioflow365.it") return true;
+  if (h === "beta.studioflow365.it") return true;
   // Nome del PC senza punti (es. SERVER-UFFICIO): esiste solo nella rete locale.
   return /^[a-z0-9-]{1,63}$/.test(h) && !/^\d+$/.test(h);
 }
