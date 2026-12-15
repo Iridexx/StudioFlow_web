@@ -59,22 +59,27 @@
           <label class="f"><span>Nome e cognome *</span><input name="name" required maxlength="120" autocomplete="name"></label>
           <label class="f"><span>Email *</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
           <label class="f"><span>Nome dello studio *</span><input name="studioName" required maxlength="120"></label>
-          <label class="f"><span>Professione *</span>
+          <label class="f half"><span>Professione *</span>
             <select name="profession" required>
               <option value="">Scegli…</option>
               <option>Geometra</option><option>Architetto</option><option>Ingegnere</option><option>Topografo</option>
               <option>Perito</option><option>Studio multidisciplinare</option><option>Altro</option>
             </select>
           </label>
-          <label class="f"><span>Provincia *</span><input name="province" required maxlength="40" placeholder="es. Livorno"></label>
-          <label class="f"><span>Telefono</span><input name="phone" maxlength="30" autocomplete="tel" placeholder="facoltativo"></label>
-          <label class="f"><span>Quante persone</span>
-            <select name="people"><option value="">Scegli…</option><option>Solo io</option><option>2-3 persone</option><option>4-10 persone</option><option>Più di 10</option></select>
-          </label>
-          <label class="f"><span>Cosa useresti di più</span>
-            <select name="interest"><option value="">Scegli…</option><option>Commesse e pratiche</option><option>Preventivi</option><option>Posta e PEC</option><option>Tavole e CAD</option><option>Cantieri</option><option>Tutto</option></select>
-          </label>
+          <label class="f half"><span>Provincia *</span><input name="province" required maxlength="40" placeholder="es. Livorno"></label>
         </div>
+        <details class="opz">
+          <summary>Altre informazioni <span class="mut">· facoltative</span></summary>
+          <div class="grid">
+            <label class="f"><span>Telefono</span><input name="phone" maxlength="30" autocomplete="tel" placeholder="es. 333 123 4567"></label>
+            <label class="f half"><span>Quante persone</span>
+              <select name="people"><option value="">Scegli…</option><option>Solo io</option><option>2-3 persone</option><option>4-10 persone</option><option>Più di 10</option></select>
+            </label>
+            <label class="f half"><span>Cosa useresti di più</span>
+              <select name="interest"><option value="">Scegli…</option><option>Commesse e pratiche</option><option>Preventivi</option><option>Posta e PEC</option><option>Tavole e CAD</option><option>Cantieri</option><option>Tutto</option></select>
+            </label>
+          </div>
+        </details>
         <!-- Casella trappola: la compilano solo i programmi automatici -->
         <div class="trap" aria-hidden="true"><label>Sito web <input name="website" tabindex="-1" autocomplete="off"></label></div>
         <label class="check"><input type="checkbox" name="privacy" required> <span>Ho letto l'<a href="../privacy/#prova">informativa privacy</a> per chi chiede l'invito *</span></label>

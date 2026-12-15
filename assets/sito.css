@@ -205,6 +205,25 @@ input:focus, select:focus { outline: 2px solid var(--b365); outline-offset: 1px;
 /* Tasto del modulo */
 .form button[type="submit"] { font: inherit; font-weight: 700; font-size: 15px; padding: 13px 22px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
 .form button[disabled] { opacity: .6; cursor: not-allowed; }
+/* Modulo della prova: i dati facoltativi stanno in un riquadro che si apre; sul telefono campi più fitti,
+   due affiancati dove sono corti e tasto largo quanto lo schermo. */
+.opz { margin-top: 14px; border: 1px solid var(--line); }
+.opz summary { cursor: pointer; padding: 11px 12px; font-size: 14px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 6px; }
+.opz summary::-webkit-details-marker { display: none; }
+.opz summary::before { content: "+"; font: 700 16px ui-monospace, Consolas, monospace; color: var(--red); width: 14px; }
+.opz[open] summary::before { content: "−"; }
+.opz .grid { padding: 0 12px 12px; }
+@media (max-width: 560px) {
+  .form h2 { font-size: 26px; }
+  .form .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form .grid > label.f { grid-column: 1 / -1; }
+  .form .grid > label.f.half { grid-column: auto; }
+  label.f { font-size: 12px; }
+  label.f span { margin-bottom: 3px; }
+  .form input, .form select { padding: 9px 10px; font-size: 16px; }
+  .send { flex-direction: column-reverse; align-items: stretch; text-align: center; margin-top: 14px; }
+  .send button[type="submit"] { width: 100%; }
+}
 #esito .msg { margin: 0 0 18px; }
 .msg a { color: inherit; }
 
