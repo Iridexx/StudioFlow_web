@@ -152,7 +152,7 @@ input:focus, select:focus { outline: 2px solid var(--b365); outline-offset: 1px;
 .msg.ok { background: var(--ok-soft); color: var(--ok); }
 .msg.warn { background: var(--warn-soft); color: var(--warn); }
 .msg.err { background: var(--err-soft); color: var(--err); }
-.msg.info { background: var(--soft); color: var(--ink); border-color: var(--b365); }
+.msg.info { background: #1d4ed8; color: #fff; border-color: #1d4ed8; box-shadow: 0 6px 18px rgba(29,78,216,.25); }
 .list { margin: 8px 0 0; padding-left: 18px; color: var(--mut); }
 .list li { margin: 4px 0; }
 
