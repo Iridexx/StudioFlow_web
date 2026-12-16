@@ -107,6 +107,19 @@
     esito.innerHTML = '<div class="msg ' + tipo + '">' + html + "</div>";
   }
 
+  // Richieste sospese (prova spenta in StudioFlow): avviso calmo in cima, ma il modulo resta
+  // compilabile e la richiesta arriva lo stesso, in lista d'attesa (Eifel 16/12/2026)
+  if (server) {
+    fetch(server + "/api/prova/richiesta")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (j && j.open === false && !esito.innerHTML) {
+          mostra("warn", "<b>Le richieste per la prova sono momentaneamente sospese.</b> Puoi lasciare lo stesso la tua richiesta: la leggiamo e ti scriviamo appena si riapre un posto.");
+        }
+      })
+      .catch(() => {});
+  }
+
   if (!server) {
     // Richieste non ancora aperte: il modulo si vede, spento, così si sa cosa verrà chiesto
     campi.querySelectorAll("input, select, button").forEach((el) => { el.disabled = true; });
@@ -144,7 +157,7 @@
       }
     } catch {
       // Server spento o irraggiungibile: quello scritto resta nel modulo
-      mostra("warn", "<b>Il server della prova ora non risponde.</b> Quello che hai scritto resta qui: riprova tra qualche minuto.");
+      mostra("warn", '<b>Non riusciamo a raggiungere il server della prova in questo momento.</b> Quello che hai scritto resta qui: riprova più tardi, oppure scrivici a <a href="mailto:info@studioflow365.it">info@studioflow365.it</a>.');
     } finally {
       manda.disabled = false;
       manda.textContent = "Manda la richiesta";
