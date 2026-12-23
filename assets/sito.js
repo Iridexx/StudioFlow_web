@@ -28,6 +28,7 @@ window.SF_SERVER = "https://beta.studioflow365.it";
     });
     iscrizioni();
     filtri();
+    sostieni();
     var apri = document.querySelector(".apri");
     var nav = document.querySelector(".nav");
     if (apri && nav) {
@@ -40,6 +41,99 @@ window.SF_SERVER = "https://beta.studioflow365.it";
       });
     }
   });
+
+  // «Sostieni StudioFlow» (Eifel 23/12/2026): se l'amministratore del server ha acceso la pagina,
+  // voce «Sostieni» nel menu e finestrella con l'obiettivo di adesso, al massimo una volta ogni 6 ore.
+  function sostieni() {
+    var server = (window.SF_SERVER || "").replace(/\/+$/, "");
+    if (!server || !window.fetch) return;
+    fetch(server + "/api/donazioni/pubblico")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var d = j && j.donate;
+        if (!d || !/^https:\/\/(www\.)?ko-fi\.com\//.test(d.kofiUrl)) return;
+        voce(d.kofiUrl);
+        finestra(d);
+      })
+      .catch(function () {});
+  }
+
+  function el(tag, cls, testo) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (testo) e.textContent = testo;
+    return e;
+  }
+
+  function euro(c) {
+    return Math.round(c / 100).toLocaleString("it-IT", { useGrouping: "always" }) + " €";
+  }
+
+  function voce(url) {
+    var menu = document.querySelector(".menu");
+    if (!menu || menu.querySelector(".dona-voce")) return;
+    var a = el("a", "dona-voce", "♥ Sostieni");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    var prima = menu.querySelector(".btn-m");
+    menu.insertBefore(a, prima);
+  }
+
+  function finestra(d) {
+    var K = "sf-dona-sito", D = 6 * 36e5;
+    try { if (Date.now() - (+localStorage.getItem(K) || 0) < D) return; } catch (e) {}
+    var fondo = el("div", "dona");
+    fondo.setAttribute("role", "dialog");
+    fondo.setAttribute("aria-modal", "true");
+    fondo.setAttribute("aria-label", "Sostieni StudioFlow");
+    var box = el("div", "dona-box");
+    var x = el("button", "dona-x", "×");
+    x.type = "button";
+    x.setAttribute("aria-label", "Chiudi");
+    box.appendChild(x);
+    box.appendChild(el("p", "k mono", "Sostieni StudioFlow"));
+    box.appendChild(el("h3", "", "Ti piace quello che costruiamo?"));
+    box.appendChild(el("p", "mut", "StudioFlow lo costruiamo ogni giorno, in due. Se ti piace il nostro lavoro, aiutaci a farlo crescere con una piccola donazione."));
+    if (d.goal) {
+      var g = el("div", "dona-goal");
+      g.appendChild(el("small", "mono", "Obiettivo di adesso · " + d.goal.n + " di " + d.goal.of));
+      g.appendChild(el("b", "", (d.goal.icon ? d.goal.icon + " " : "") + d.goal.name));
+      var barra = el("div", "dona-barra");
+      var pieno = el("span");
+      pieno.style.width = Math.min(100, Math.max(0, +d.goal.pct || 0)) + "%";
+      barra.appendChild(pieno);
+      g.appendChild(barra);
+      var numeri = el("div", "dona-numeri mono");
+      numeri.appendChild(el("span", "", euro(d.goal.raisedCents) + " di " + euro(d.goal.targetCents)));
+      numeri.appendChild(el("span", "", d.goal.pct + "%"));
+      g.appendChild(numeri);
+      box.appendChild(g);
+    }
+    var tasti = el("div", "dona-tasti");
+    var dopo = el("button", "btn", "Continua a leggere");
+    dopo.type = "button";
+    var kofi = el("a", "btn dona-kofi", "☕ Sostieni su Ko-fi");
+    kofi.href = d.kofiUrl;
+    kofi.target = "_blank";
+    kofi.rel = "noopener";
+    tasti.appendChild(dopo);
+    tasti.appendChild(kofi);
+    box.appendChild(tasti);
+    box.appendChild(el("p", "dona-nota", "Al massimo una volta ogni 6 ore. Il pagamento passa da Ko-fi: noi non vediamo i dati della carta."));
+    fondo.appendChild(box);
+    function chiudi() { fondo.classList.remove("on"); setTimeout(function () { fondo.remove(); }, 200); }
+    x.addEventListener("click", chiudi);
+    dopo.addEventListener("click", chiudi);
+    kofi.addEventListener("click", function () { setTimeout(chiudi, 300); });
+    fondo.addEventListener("click", function (e) { if (e.target === fondo) chiudi(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudi(); });
+    setTimeout(function () {
+      document.body.appendChild(fondo);
+      requestAnimationFrame(function () { fondo.classList.add("on"); });
+      try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
+    }, 4000);
+  }
 
   // «Avvisami delle novità»: manda l'email al server, che risponde con una mail di conferma.
   function iscrizioni() {
