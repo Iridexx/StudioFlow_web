@@ -3,6 +3,8 @@
 // Indirizzo pubblico del server di StudioFlow (Cloudflare Tunnel), dove vanno il modulo della prova e
 // gli avvisi delle novità. Vuoto = i moduli si vedono spenti.
 window.SF_SERVER = "https://beta.studioflow365.it";
+// Pagina Ko-fi di StudioFlow per il bottone fisso «Sostieni» (se il server ne dà un'altra, vale quella).
+window.SF_KOFI = "https://ko-fi.com/N6G72CYNXD";
 
 (function () {
   var dalLink = new URLSearchParams(location.search).get("tema");
@@ -45,6 +47,7 @@ window.SF_SERVER = "https://beta.studioflow365.it";
   // «Sostieni StudioFlow» (Eifel 23/12/2026): se l'amministratore del server ha acceso la pagina,
   // voce «Sostieni» nel menu e finestrella con l'obiettivo di adesso, al massimo una volta ogni 6 ore.
   function sostieni() {
+    var fisso = bottoneFisso(window.SF_KOFI);
     var server = (window.SF_SERVER || "").replace(/\/+$/, "");
     if (!server || !window.fetch) return;
     fetch(server + "/api/donazioni/pubblico")
@@ -52,6 +55,7 @@ window.SF_SERVER = "https://beta.studioflow365.it";
       .then(function (j) {
         var d = j && j.donate;
         if (!d || !/^https:\/\/(www\.)?ko-fi\.com\//.test(d.kofiUrl)) return;
+        if (fisso) fisso.href = d.kofiUrl;
         voce(d.kofiUrl);
         finestra(d);
       })
@@ -133,6 +137,21 @@ window.SF_SERVER = "https://beta.studioflow365.it";
       requestAnimationFrame(function () { fondo.classList.add("on"); });
       try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
     }, 4000);
+  }
+
+  // Bottone fisso «Sostieni su Ko-fi» in basso a sinistra, sempre visibile (Eifel 23/12/2026).
+  // Fatto da noi, senza lo script di Ko-fi.
+  function bottoneFisso(url) {
+    if (!/^https:\/\/(www\.)?ko-fi\.com\//.test(url || "") || document.querySelector(".dona-fisso")) return null;
+    var a = el("a", "dona-fisso", "");
+    a.appendChild(el("span", "dona-fisso-tazza", "☕"));
+    a.appendChild(el("span", "dona-fisso-testo", "Sostieni su Ko-fi"));
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", "Sostieni StudioFlow su Ko-fi");
+    document.body.appendChild(a);
+    return a;
   }
 
   // «Avvisami delle novità»: manda l'email al server, che risponde con una mail di conferma.
