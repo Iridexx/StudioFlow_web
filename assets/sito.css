@@ -356,6 +356,9 @@ a.cell.serv .n { position: absolute; top: 24px; right: 24px; }
 .servizi-spenti { display: none; }
 .sf-off-servizi .servizi-spenti { display: block; }
 .chi dl .dl-riga { display: contents; }
+.servizi-prova { display: none; background: #fff7ed; color: #9a3412; }
+[data-theme="scuro"] .servizi-prova { background: #2a1505; color: #fdba74; }
+.sf-prova .servizi-prova { display: block; }
 
 /* Tavola in DXF automatica: avviso «senza tecnico» e riquadro «prova prima l'automatica» */
 .avviso-auto { padding: 18px 24px; border-bottom: 1px solid var(--line); background: var(--warn-soft); color: var(--warn); font-size: 15px; }
