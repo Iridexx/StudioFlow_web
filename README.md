@@ -14,6 +14,11 @@ i DNS sono su Cloudflare: record A di GitHub Pages su `@` e CNAME `www`, tutti �
   `window.SF_SERVER` è l'indirizzo pubblico del server di StudioFlow (vuoto = moduli spenti);
 - `privacy/`: informativa privacy, compreso il collegamento con gli account Google, la richiesta di
   invito alla prova (`#prova`) e gli avvisi delle novità (`#novita`);
+- `servizi/`: pagina «Servizi» (voce del menu con sottomenu su ogni pagina, anche nei modelli delle
+  Novità): conversione delle tavole in DXF, tavola rimontata, scansione degli archivi. I lavori li svolge
+  e li fattura lo studio indicato nella pagina; il tasto porta al modulo pubblico delle Lavorazioni
+  esterne di StudioFlow (`/lavori/<studio>` sul server). I prezzi sono scritti a mano: se cambiano in
+  StudioFlow → Servizi e prezzi vanno cambiati anche qui;
 - `betatester/`: pagina «Diventa betatester» con il modulo di richiesta. Il modulo manda i dati al
   server della prova (indirizzo nel `<meta name="studioflow-prova">` della pagina oppure in
   `window.SF_SERVER`; vuoti = richieste non ancora aperte), che li accetta solo dai siti scritti in StudioFlow → Impostazioni → Server →
