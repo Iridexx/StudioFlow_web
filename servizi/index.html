@@ -27,27 +27,37 @@
   <a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b7fff"/><stop offset="1" stop-color="#1559d6"/></linearGradient><linearGradient id="r" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c9dff"/><stop offset="1" stop-color="#1f6fef"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f0fd"/><stop offset="1" stop-color="#b9cff5"/></linearGradient></defs><rect width="40" height="40" rx="9" fill="#0f172a"/><path d="M9.4 10.6 L17.4 8.9 L14.2 19.4 L8.4 25.2 Z" fill="url(#l)" stroke="url(#l)" stroke-width="1.4" stroke-linejoin="round"/><path d="M23.4 6 L30.2 6.4 L21 19.6 L16.2 18.9 L17.8 13.6 Z" fill="url(#r)" stroke="url(#r)" stroke-width="1.4" stroke-linejoin="round"/><path d="M23.2 18 L30.4 17 L30.4 28.2 L28.8 30 L8.6 30 L12.6 24 L21.8 22.2 Z" fill="url(#b)" stroke="url(#b)" stroke-width="1.4" stroke-linejoin="round"/></svg>StudioFlow <em>365</em></a>
   <button class="apri" type="button" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="menu" aria-label="Menu">
-    <a href="../#funzioni">Funzioni</a><a href="../#come-funziona">Come funziona</a><a href="../novita/">Novità</a><div class="sub"><a href="../servizi/" class="on" aria-haspopup="true">Servizi <span class="fr" aria-hidden="true">▾</span></a><div class="tendina"><a href="../servizi/#dxf"><b>Tavole in DXF</b><small>Dalla carta al CAD · da 29 €</small></a><a href="../servizi/#tavola-da-scansioni"><b>Tavola da più scansioni</b><small>Fogli uniti in un PDF in scala · da 15 €</small></a><a href="../servizi/#stampa"><b>Stampa e spedizione</b><small>La tavola su carta, a casa o in studio</small></a></div></div><a href="../#prova">Prova gratuita</a><a href="../#contatti">Contatti</a><a class="btn-m" href="../betatester/">Chiedi l'invito →</a>
+    <a href="../#funzioni">Funzioni</a><a href="../#come-funziona">Come funziona</a><a href="../novita/">Novità</a><div class="sub"><a href="../servizi/" class="on" aria-haspopup="true">Servizi <span class="fr" aria-hidden="true">▾</span></a><div class="tendina"><a href="../servizi/#dxf" data-servizio="dxf"><b>Tavole in DXF</b><small>Dalla carta al CAD · da 29 €</small></a><a href="../servizi/#tavola-da-scansioni" data-servizio="scansioni"><b>Tavola da più scansioni</b><small>Fogli uniti in un PDF in scala · da 15 €</small></a><a href="../servizi/#stampa" data-servizio="stampa"><b>Stampa e spedizione</b><small>La tavola su carta, a casa o in studio</small></a></div></div><a href="../#prova">Prova gratuita</a><a href="../#contatti">Contatti</a><a class="btn-m" href="../betatester/">Chiedi l'invito →</a>
   </nav>
   <button class="tema" type="button" aria-label="Cambia tema chiaro/scuro" title="Tema chiaro/scuro"><span class="luna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="sole"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button>
   <a class="btn p" href="../betatester/">Chiedi l'invito</a>
 </header>
 
 <main>
+<!-- Mostrata solo quando StudioFlow spegne tutti i servizi (vedi SF_SERVIZI in assets/sito.js) -->
+<section class="hero row servizi-spenti" style="grid-template-columns:1fr">
+  <div style="border-right:0">
+    <p class="k mono">Servizi</p>
+    <h1>I servizi non sono disponibili in questo momento.</h1>
+    <p class="lead">Torna a trovarci tra qualche giorno, oppure scrivici a <a href="mailto:info@studioflow365.it">info@studioflow365.it</a>.</p>
+    <div class="cta"><a class="btn p" href="../">Torna alla home</a></div>
+  </div>
+</section>
+<div class="servizi-accesi">
 <section class="hero row">
   <div>
     <p class="k mono">Servizi · per studi tecnici e privati</p>
     <h1>Le tavole di carta, pronte per il CAD.</h1>
-    <p class="lead">Ridisegniamo in DXF le tavole di progetto su carta o scansionate, rimontiamo in un unico PDF in scala le tavole scansionate a pezzi e, se vuoi, te le stampiamo e spediamo. La conversione la fanno in gran parte gli strumenti di StudioFlow, ma è <b>assistita da un tecnico</b>, che controlla e corregge ogni tavola prima della consegna.</p>
+    <p class="lead">Lavori sulle tavole di progetto, per studi tecnici e privati: dalla carta al CAD, dai fogli scansionati a pezzi a una tavola sola, fino alla stampa. La conversione la fanno in gran parte gli strumenti di StudioFlow, ma è <b>assistita da un tecnico</b>, che controlla e corregge ogni tavola prima della consegna.</p>
     <div class="cta"><a class="btn p" href="https://beta.studioflow365.it/lavori/tecne-2000-stp-sas">Carica la tavola →</a><a class="btn" href="#prezzi">Vedi i prezzi</a></div>
     <div class="trust"><span>Vedi il prezzo prima di inviare</span><span>Paghi solo se l'anteprima va bene</span><span>Carta o bonifico</span></div>
   </div>
   <div class="chi">
     <p class="k mono">In breve</p>
     <dl>
-      <dt>Tavole in DXF</dt><dd>da 29 € + IVA a tavola</dd>
-      <dt>Tavola da più scansioni</dt><dd>da 15 € + IVA</dd>
-      <dt>Stampa</dt><dd>a richiesta, prezzo nel modulo</dd>
+      <div class="dl-riga" data-servizio="dxf"><dt>Tavole in DXF</dt><dd>da 29 € + IVA a tavola</dd></div>
+      <div class="dl-riga" data-servizio="scansioni"><dt>Tavola da più scansioni</dt><dd>da 15 € + IVA</dd></div>
+      <div class="dl-riga" data-servizio="stampa"><dt>Stampa</dt><dd>a richiesta, prezzo nel modulo</dd></div>
       <dt>Anteprima</dt><dd>di solito entro 2 giorni lavorativi</dd>
       <dt>Pagamento</dt><dd>Carta o bonifico, dopo l'anteprima</dd>
     </dl>
@@ -55,11 +65,11 @@
 </section>
 
 <section class="split row" id="servizi">
-  <aside><p class="k mono">Servizi</p><h2>Cosa facciamo.</h2><p>Tre lavori fatti con gli strumenti di StudioFlow e assistiti da un tecnico, che controlla tutto prima della consegna.</p></aside>
-  <div class="cells c3">
-    <a class="cell last-row serv" href="#dxf"><span class="n mono">01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M4 20h6M4 20v-6"/><circle cx="17" cy="17" r="3"/></svg><h3>Tavole in DXF</h3><p>La tavola ridisegnata in DXF modificabile: muri, porte e finestre, quote e scritte su layer separati. Si apre con AutoCAD, Archicad e gli altri CAD.</p><p class="prezzo mono">da 29 € + IVA</p></a>
-    <a class="cell last-row serv" href="#tavola-da-scansioni"><span class="n mono">02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg><h3>Tavola da più scansioni</h3><p>Hai scansionato una tavola grande a pezzi, in A4 o A3? La rimontiamo in un solo PDF in scala, più un'immagine PNG.</p><p class="prezzo mono">da 15 € + IVA</p></a>
-    <a class="cell last-row serv" href="#stampa"><span class="n mono">03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1"/><path d="M6 14h12v7H6z"/></svg><h3>Stampa e spedizione</h3><p>Insieme al file puoi avere anche la tavola stampata, in bianco e nero o a colori. La ritiri in studio o te la spediamo.</p><p class="prezzo mono">prezzo nel modulo</p></a>
+  <aside><p class="k mono">Servizi</p><h2>Cosa facciamo.</h2><p>Lavori fatti con gli strumenti di StudioFlow e assistiti da un tecnico, che controlla tutto prima della consegna.</p></aside>
+  <div class="cells c3" data-conta>
+    <a class="cell last-row serv" href="#dxf" data-servizio="dxf"><span class="n mono">01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M4 20h6M4 20v-6"/><circle cx="17" cy="17" r="3"/></svg><h3>Tavole in DXF</h3><p>La tavola ridisegnata in DXF modificabile: muri, porte e finestre, quote e scritte su layer separati. Si apre con AutoCAD, Archicad e gli altri CAD.</p><p class="prezzo mono">da 29 € + IVA</p></a>
+    <a class="cell last-row serv" href="#tavola-da-scansioni" data-servizio="scansioni"><span class="n mono">02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg><h3>Tavola da più scansioni</h3><p>Hai scansionato una tavola grande a pezzi, in A4 o A3? La rimontiamo in un solo PDF in scala, più un'immagine PNG.</p><p class="prezzo mono">da 15 € + IVA</p></a>
+    <a class="cell last-row serv" href="#stampa" data-servizio="stampa"><span class="n mono">03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1"/><path d="M6 14h12v7H6z"/></svg><h3>Stampa e spedizione</h3><p>Insieme al file puoi avere anche la tavola stampata, in bianco e nero o a colori. La ritiri in studio o te la spediamo.</p><p class="prezzo mono">prezzo nel modulo</p></a>
   </div>
 </section>
 
@@ -73,7 +83,7 @@
   </div>
 </section>
 
-<section class="split row" id="dxf">
+<section class="split row" id="dxf" data-servizio="dxf">
   <aside><p class="k mono">01 · Tavole in DXF</p><h2 id="prezzi">Prezzi a tavola.</h2><p>Più IVA. Il prezzo esatto lo vedi nel modulo prima di inviare.</p></aside>
   <div>
     <div class="cells c3 listino">
@@ -90,7 +100,7 @@
   </div>
 </section>
 
-<section class="split row" id="tavola-da-scansioni">
+<section class="split row" id="tavola-da-scansioni" data-servizio="scansioni">
   <aside><p class="k mono">02 · Tavola da più scansioni</p><h2>Un foglio solo, in scala.</h2><p>Per chi ha bisogno della tavola intera, non del CAD.</p></aside>
   <div class="cells c3">
     <div class="cell last-row"><small class="mono mut">Prezzo</small><h3>15 € + IVA</h3><p>Fino a 7 fogli A4 o 5 fogli A3. Ogni foglio in più costa 2 €.</p></div>
@@ -100,7 +110,7 @@
 </section>
 
 
-<section class="split row" id="stampa">
+<section class="split row" id="stampa" data-servizio="stampa">
   <aside><p class="k mono">03 · Stampa e spedizione</p><h2>Anche su carta.</h2><p>La scegli nel modulo, insieme alla tavola: basta la casella «Voglio anche la tavola stampata».</p></aside>
   <div class="cells c3">
     <div class="cell last-row"><small class="mono mut">Stampa</small><h3>Bianco e nero o colori</h3><p>Nel formato originale o ridotta in A2 o A3, con le copie che ti servono.</p><p class="prezzo mono">prezzo nel modulo</p></div>
@@ -118,11 +128,12 @@
     <div class="cell last-row" id="chi-fornisce"><h3>Chi fornisce il servizio</h3><p>Tecne 2000 STP S.a.s., Via Carducci 166, 57037 Portoferraio (LI), P.IVA 01051120499. StudioFlow 365 fa solo da vetrina e da modulo.</p></div>
   </div>
 </section>
+</div>
 </main>
 <footer class="cart" id="contatti">
   <div><small>Servizi forniti da</small><b><a href="#chi-fornisce">Tecne 2000 STP S.a.s. · P.IVA 01051120499</a></b></div>
   <div><small>Contatti</small><b><a href="mailto:info@studioflow365.it">info@studioflow365.it</a></b></div>
-  <div><small>Altre tavole</small><nav><a href="../">Home</a><a href="../servizi/">Servizi</a><a href="../betatester/">Diventa betatester</a><a href="../privacy/">Privacy</a></nav></div>
+  <div><small>Altre tavole</small><nav><a href="../">Home</a><a href="../servizi/" data-link-servizi>Servizi</a><a href="../betatester/">Diventa betatester</a><a href="../privacy/">Privacy</a></nav></div>
   <div><small>Tavola · data</small><b>04 · Servizi · © 2026</b></div>
 </footer>
 </div>

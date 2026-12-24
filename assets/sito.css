@@ -348,3 +348,11 @@ a.cell.serv .prezzo { margin-top: auto !important; padding-top: 16px; }
 .chi dl { grid-template-columns: 180px 1fr; }
 a.cell.serv { position: relative; }
 a.cell.serv .n { position: absolute; top: 24px; right: 24px; }
+
+/* Servizi accesi e spenti da StudioFlow (classi messe da sito.js) */
+.cells.c1 { grid-template-columns: 1fr; }
+.sf-off-dxf [data-servizio="dxf"], .sf-off-scansioni [data-servizio="scansioni"], .sf-off-stampa [data-servizio="stampa"],
+.sf-off-servizi .menu .sub, .sf-off-servizi [data-link-servizi], .sf-off-servizi .servizi-accesi { display: none !important; }
+.servizi-spenti { display: none; }
+.sf-off-servizi .servizi-spenti { display: block; }
+.chi dl .dl-riga { display: contents; }
