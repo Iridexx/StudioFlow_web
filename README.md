@@ -18,7 +18,10 @@ i DNS sono su Cloudflare: record A di GitHub Pages su `@` e CNAME `www`, tutti �
   Novità): conversione delle tavole in DXF e tavola da più scansioni. I lavori li svolge
   e li fattura lo studio indicato nella pagina; il tasto porta al modulo pubblico delle Lavorazioni
   esterne di StudioFlow (`/lavori/<studio>` sul server). I prezzi sono scritti a mano: se cambiano in
-  StudioFlow → Servizi e prezzi vanno cambiati anche qui;
+  StudioFlow → Servizi e prezzi vanno cambiati anche qui. Quali servizi si vedono lo decide StudioFlow
+  (Impostazioni → Server → Sito pubblico → Servizi sul sito), che riscrive `window.SF_SERVIZI` in
+  `assets/sito.js` tra `/* servizi:inizio */` e `/* servizi:fine */`: ogni parte di un servizio ha
+  `data-servizio="dxf|scansioni|stampa"`, il link alla pagina nel cartiglio `data-link-servizi`;
 - `betatester/`: pagina «Diventa betatester» con il modulo di richiesta. Il modulo manda i dati al
   server della prova (indirizzo nel `<meta name="studioflow-prova">` della pagina oppure in
   `window.SF_SERVER`; vuoti = richieste non ancora aperte), che li accetta solo dai siti scritti in StudioFlow → Impostazioni → Server →

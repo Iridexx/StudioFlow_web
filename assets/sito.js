@@ -6,12 +6,47 @@ window.SF_SERVER = "https://beta.studioflow365.it";
 // Pagina Ko-fi di StudioFlow per il bottone fisso «Sostieni» (se il server ne dà un'altra, vale quella).
 window.SF_KOFI = "https://ko-fi.com/N6G72CYNXD";
 
+// Servizi accesi sul sito (pagina servizi/). Il blocco tra i due segni lo riscrive StudioFlow
+// (Impostazioni → Server → Sito pubblico → Servizi sul sito): non cambiarne la forma.
+/* servizi:inizio */
+window.SF_SERVIZI = {"tutti":true,"dxf":true,"scansioni":true,"stampa":true};
+/* servizi:fine */
+
 (function () {
   var dalLink = new URLSearchParams(location.search).get("tema");
   var salvato = null;
   try { salvato = localStorage.getItem("sf-tema"); } catch (e) {}
   var tema = dalLink || salvato || (matchMedia("(prefers-color-scheme: dark)").matches ? "scuro" : "chiaro");
   document.documentElement.dataset.theme = tema;
+
+  // Servizi spenti: classi sulla pagina subito, prima che si veda (niente sfarfallio). Un servizio
+  // spento sparisce dalla pagina e dal sottomenu; tutti spenti = niente voce Servizi e pagina «non
+  // disponibili».
+  var servizi = window.SF_SERVIZI || {};
+  var accesi = 0;
+  ["dxf", "scansioni", "stampa"].forEach(function (k) {
+    if (servizi[k] === false) document.documentElement.classList.add("sf-off-" + k);
+    else accesi++;
+  });
+  if (servizi.tutti === false || accesi === 0) {
+    document.documentElement.classList.add("sf-off-servizi");
+    // pagina spenta: fuori dai motori di ricerca finché non si riaccende
+    if (/\/servizi\/?$/.test(location.pathname)) {
+      var robots = document.createElement("meta");
+      robots.name = "robots";
+      robots.content = "noindex";
+      document.head.appendChild(robots);
+    }
+  }
+
+  function contaCelle() {
+    document.querySelectorAll(".cells[data-conta]").forEach(function (g) {
+      var n = 0;
+      Array.prototype.forEach.call(g.children, function (c) { if (getComputedStyle(c).display !== "none") n++; });
+      g.classList.remove("c1", "c2", "c3", "c4");
+      g.classList.add("c" + Math.max(1, Math.min(4, n)));
+    });
+  }
 
   function immagini() {
     document.querySelectorAll("img[data-chiaro]").forEach(function (img) {
@@ -21,6 +56,7 @@ window.SF_KOFI = "https://ko-fi.com/N6G72CYNXD";
 
   document.addEventListener("DOMContentLoaded", function () {
     immagini();
+    contaCelle();
     var bottone = document.querySelector(".tema");
     if (bottone) bottone.addEventListener("click", function () {
       var nuovo = document.documentElement.dataset.theme === "scuro" ? "chiaro" : "scuro";
