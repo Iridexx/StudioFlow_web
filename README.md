@@ -15,7 +15,7 @@ i DNS sono su Cloudflare: record A di GitHub Pages su `@` e CNAME `www`, tutti �
 - `privacy/`: informativa privacy, compreso il collegamento con gli account Google, la richiesta di
   invito alla prova (`#prova`) e gli avvisi delle novità (`#novita`);
 - `servizi/`: pagina «Servizi» (voce del menu con sottomenu su ogni pagina, anche nei modelli delle
-  Novità): conversione delle tavole in DXF e tavola rimontata. I lavori li svolge
+  Novità): conversione delle tavole in DXF e tavola da più scansioni. I lavori li svolge
   e li fattura lo studio indicato nella pagina; il tasto porta al modulo pubblico delle Lavorazioni
   esterne di StudioFlow (`/lavori/<studio>` sul server). I prezzi sono scritti a mano: se cambiano in
   StudioFlow → Servizi e prezzi vanno cambiati anche qui;
