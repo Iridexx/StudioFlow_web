@@ -9,7 +9,7 @@ window.SF_KOFI = "https://ko-fi.com/N6G72CYNXD";
 // Servizi accesi sul sito (pagina servizi/). Il blocco tra i due segni lo riscrive StudioFlow
 // (Impostazioni → Server → Sito pubblico → Servizi sul sito): non cambiarne la forma.
 /* servizi:inizio */
-window.SF_SERVIZI = {"tutti":true,"dxf":true,"scansioni":true,"stampa":true};
+window.SF_SERVIZI = {"tutti":true,"dxf":true,"scansioni":true,"stampa":true,"automatica":false};
 /* servizi:fine */
 
 (function () {
@@ -24,8 +24,9 @@ window.SF_SERVIZI = {"tutti":true,"dxf":true,"scansioni":true,"stampa":true};
   // disponibili».
   var servizi = window.SF_SERVIZI || {};
   var accesi = 0;
-  ["dxf", "scansioni", "stampa"].forEach(function (k) {
-    if (servizi[k] === false) document.documentElement.classList.add("sf-off-" + k);
+  // «automatica» (senza tecnico) è nuova: se StudioFlow non l'ha ancora scritta resta spenta.
+  ["dxf", "scansioni", "stampa", "automatica"].forEach(function (k) {
+    if (servizi[k] === false || (k === "automatica" && servizi[k] !== true)) document.documentElement.classList.add("sf-off-" + k);
     else accesi++;
   });
   if (servizi.tutti === false || accesi === 0) {
@@ -54,9 +55,23 @@ window.SF_SERVIZI = {"tutti":true,"dxf":true,"scansioni":true,"stampa":true};
     });
   }
 
+  // Versione del motore di conversione, letta da StudioFlow (se non risponde resta quella scritta).
+  function versioneMotore() {
+    var dove = document.querySelectorAll("[data-motore]");
+    if (!dove.length || !window.fetch) return;
+    fetch((window.SF_SERVER || "https://beta.studioflow365.it") + "/api/lavori/motore")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (m) {
+        if (!m || !m.label) return;
+        Array.prototype.forEach.call(dove, function (el) { el.textContent = "motore " + m.label; });
+      })
+      .catch(function () {});
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     immagini();
     contaCelle();
+    versioneMotore();
     var bottone = document.querySelector(".tema");
     if (bottone) bottone.addEventListener("click", function () {
       var nuovo = document.documentElement.dataset.theme === "scuro" ? "chiaro" : "scuro";
