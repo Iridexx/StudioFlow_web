@@ -327,7 +327,7 @@ input:focus, select:focus { outline: 2px solid var(--b365); outline-offset: 1px;
 .chi dd { font-weight: 600; }
 .chi dl > :nth-last-child(-n+2) { border-bottom: 0; }
 .chi .nota { font-size: 14px; margin: 22px 0 0; }
-a.cell.serv { text-decoration: none; display: block; }
+a.cell.serv { text-decoration: none; }
 a.cell.serv:hover h3 { color: var(--red); }
 .cell .prezzo { margin-top: 16px !important; color: var(--red); font-weight: 700; }
 .listino .cell { text-align: center; padding: 22px; }
@@ -342,3 +342,9 @@ a.cell.serv:hover h3 { color: var(--red); }
 .chi dd small { display: block; font-weight: 400; color: var(--mut); font-size: 13px; margin-top: 2px; }
 .split > aside p.chi-riga { margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--mut); }
 .chi-riga b { display: block; margin-top: 4px; color: var(--ink); text-transform: none; letter-spacing: 0; font: 600 14px ui-sans-serif, system-ui, sans-serif; }
+/* Prezzi dei servizi tutti alla stessa altezza, in fondo a ogni riquadro */
+a.cell.serv { display: flex; flex-direction: column; }
+a.cell.serv .prezzo { margin-top: auto !important; padding-top: 16px; }
+.chi dl { grid-template-columns: 180px 1fr; }
+a.cell.serv { position: relative; }
+a.cell.serv .n { position: absolute; top: 24px; right: 24px; }
