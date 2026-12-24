@@ -339,3 +339,6 @@ a.cell.serv:hover h3 { color: var(--red); }
   .chi dl { grid-template-columns: 1fr; }
   .chi dt { border-right: 0; border-bottom: 0; padding-bottom: 0; }
 }
+.chi dd small { display: block; font-weight: 400; color: var(--mut); font-size: 13px; margin-top: 2px; }
+.split > aside p.chi-riga { margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--mut); }
+.chi-riga b { display: block; margin-top: 4px; color: var(--ink); text-transform: none; letter-spacing: 0; font: 600 14px ui-sans-serif, system-ui, sans-serif; }
