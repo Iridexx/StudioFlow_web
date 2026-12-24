@@ -6,10 +6,11 @@ window.SF_SERVER = "https://beta.studioflow365.it";
 // Pagina Ko-fi di StudioFlow per il bottone fisso «Sostieni» (se il server ne dà un'altra, vale quella).
 window.SF_KOFI = "https://ko-fi.com/N6G72CYNXD";
 
-// Servizi accesi sul sito (pagina servizi/). Il blocco tra i due segni lo riscrive StudioFlow
+// Servizi sul sito (pagina servizi/): "on" sul sito, "prova" solo con il link di prova
+// (?prova=<codice>), "off" spento. Il blocco tra i due segni lo riscrive StudioFlow
 // (Impostazioni → Server → Sito pubblico → Servizi sul sito): non cambiarne la forma.
 /* servizi:inizio */
-window.SF_SERVIZI = {"tutti":true,"dxf":true,"scansioni":true,"stampa":true};
+window.SF_SERVIZI = {"pagina":"on","dxf":"on","scansioni":"on","stampa":"on","prova":""};
 /* servizi:fine */
 
 (function () {
@@ -19,24 +20,45 @@ window.SF_SERVIZI = {"tutti":true,"dxf":true,"scansioni":true,"stampa":true};
   var tema = dalLink || salvato || (matchMedia("(prefers-color-scheme: dark)").matches ? "scuro" : "chiaro");
   document.documentElement.dataset.theme = tema;
 
-  // Servizi spenti: classi sulla pagina subito, prima che si veda (niente sfarfallio). Un servizio
-  // spento sparisce dalla pagina e dal sottomenu; tutti spenti = niente voce Servizi e pagina «non
-  // disponibili».
+  // Servizi: classi sulla pagina subito, prima che si veda (niente sfarfallio). Un servizio spento
+  // sparisce dalla pagina; pagina spenta o nessun servizio = niente voce Servizi e pagina «non
+  // disponibili». «In prova» = come spento, tranne per chi ha aperto il link di prova (ricordato nel
+  // browser): per lui si vede, con la fascia «In prova». Il link non è una password: tiene solo la
+  // pagina fuori dal menu e dai motori di ricerca.
   var servizi = window.SF_SERVIZI || {};
+  var codice = String(servizi.prova || "");
+  var html = document.documentElement;
+  var conLink = false;
+  if (codice) {
+    var dalLinkProva = new URLSearchParams(location.search).get("prova");
+    try {
+      if (dalLinkProva === codice) localStorage.setItem("sf-prova", codice);
+      conLink = localStorage.getItem("sf-prova") === codice;
+    } catch (e) { conLink = dalLinkProva === codice; }
+  }
+  // anche la forma vecchia (true/false e «tutti»)
+  function stato(v) { return v === false || v === "off" ? "off" : v === "prova" ? "prova" : "on"; }
+  var inProva = false;
+  function visibile(v) {
+    var st = stato(v);
+    if (st === "prova" && conLink) inProva = true;
+    return st === "on" || (st === "prova" && conLink);
+  }
   var accesi = 0;
   ["dxf", "scansioni", "stampa"].forEach(function (k) {
-    if (servizi[k] === false) document.documentElement.classList.add("sf-off-" + k);
-    else accesi++;
+    if (visibile(servizi[k])) accesi++;
+    else html.classList.add("sf-off-" + k);
   });
-  if (servizi.tutti === false || accesi === 0) {
-    document.documentElement.classList.add("sf-off-servizi");
-    // pagina spenta: fuori dai motori di ricerca finché non si riaccende
-    if (/\/servizi\/?$/.test(location.pathname)) {
-      var robots = document.createElement("meta");
-      robots.name = "robots";
-      robots.content = "noindex";
-      document.head.appendChild(robots);
-    }
+  var pagina = servizi.pagina !== undefined ? servizi.pagina : servizi.tutti;
+  var paginaSu = visibile(pagina);
+  if (!paginaSu || accesi === 0) html.classList.add("sf-off-servizi");
+  if (inProva && paginaSu && accesi > 0) html.classList.add("sf-prova");
+  // pagina non pubblica (spenta o in prova): fuori dai motori di ricerca
+  if (stato(pagina) !== "on" && /\/servizi\/(index\.html)?$/.test(location.pathname)) {
+    var robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex";
+    document.head.appendChild(robots);
   }
 
   function contaCelle() {
