@@ -351,7 +351,7 @@ a.cell.serv .n { position: absolute; top: 24px; right: 24px; }
 
 /* Servizi accesi e spenti da StudioFlow (classi messe da sito.js) */
 .cells.c1 { grid-template-columns: 1fr; }
-.sf-off-dxf [data-servizio="dxf"], .sf-off-scansioni [data-servizio="scansioni"], .sf-off-stampa [data-servizio="stampa"],
+.sf-off-dxf [data-servizio="dxf"], .sf-off-scansioni [data-servizio="scansioni"], .sf-off-stampa [data-servizio="stampa"], .sf-off-automatica [data-servizio="automatica"],
 .sf-off-servizi .menu .sub, .sf-off-servizi [data-link-servizi], .sf-off-servizi .servizi-accesi { display: none !important; }
 .servizi-spenti { display: none; }
 .sf-off-servizi .servizi-spenti { display: block; }
@@ -359,3 +359,11 @@ a.cell.serv .n { position: absolute; top: 24px; right: 24px; }
 .servizi-prova { display: none; background: #fff7ed; color: #9a3412; }
 [data-theme="scuro"] .servizi-prova { background: #2a1505; color: #fdba74; }
 .sf-prova .servizi-prova { display: block; }
+
+/* Tavola in DXF automatica: avviso «senza tecnico» e riquadro «prova prima l'automatica» */
+.avviso-auto { padding: 18px 24px; border-bottom: 1px solid var(--line); background: var(--warn-soft); color: var(--warn); font-size: 15px; }
+.avviso-auto b { color: var(--warn); }
+.sponsor-auto { padding: 24px; border-bottom: 1px solid var(--line); background: var(--ok-soft); }
+.sponsor-auto .k { color: var(--ok); margin-bottom: 8px; }
+.sponsor-auto h3 { margin: 0 0 8px; }
+.sponsor-auto p:last-child { margin: 0; }
