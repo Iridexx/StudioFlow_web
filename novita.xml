@@ -13,13 +13,6 @@
     <description>Le linee vere escono con le misure esatte, le scansioni passano a Tavole d&#39;archivio</description>
   </item>
   <item>
-    <title>Giornale dei lavori, verbali e prelievi nei cantieri</title>
-    <link>https://studioflow365.it/novita/2026-11-24-cantieri-direzione-lavori/</link>
-    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-24-cantieri-direzione-lavori/</guid>
-    <pubDate>Tue, 24 Nov 2026 08:00:00 GMT</pubDate>
-    <description>La direzione lavori in una scheda, con le scadenze delle prove e i controlli delle NTC fatti da StudioFlow</description>
-  </item>
-  <item>
     <title>Tutte le stampe escono sulla carta intestata dello studio</title>
     <link>https://studioflow365.it/novita/2026-11-24-carta-intestata/</link>
     <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-24-carta-intestata/</guid>
@@ -32,6 +25,13 @@
     <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-24-visura-per-immobile/</guid>
     <pubDate>Tue, 24 Nov 2026 08:00:00 GMT</pubDate>
     <description>Carichi la visura per immobile e dati catastali, indirizzo e intestati si riempiono da soli, anche nei Comuni che non esistono più</description>
+  </item>
+  <item>
+    <title>Giornale dei lavori, verbali e prelievi nei cantieri</title>
+    <link>https://studioflow365.it/novita/2026-11-24-cantieri-direzione-lavori/</link>
+    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-24-cantieri-direzione-lavori/</guid>
+    <pubDate>Tue, 24 Nov 2026 08:00:00 GMT</pubDate>
+    <description>La direzione lavori in una scheda, con le scadenze delle prove e i controlli delle NTC fatti da StudioFlow</description>
   </item>
   <item>
     <title>Libretto delle misure e SAL nei cantieri</title>
@@ -48,18 +48,18 @@
     <description>Due righe su cosa vuoi dire, e gli allegati presi dall&#39;archivio della commessa</description>
   </item>
   <item>
-    <title>Arrivano i Bandi balneari</title>
-    <link>https://studioflow365.it/novita/2026-11-19-bandi-balneari/</link>
-    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-19-bandi-balneari/</guid>
-    <pubDate>Thu, 19 Nov 2026 08:00:00 GMT</pubDate>
-    <description>Le gare per stabilimenti e punti blu su mappa e calendario, con il fascicolo di ogni partecipazione</description>
-  </item>
-  <item>
     <title>Il CAD ora disegna anche in 3D</title>
     <link>https://studioflow365.it/novita/2026-11-19-cad-solidi/</link>
     <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-19-cad-solidi/</guid>
     <pubDate>Thu, 19 Nov 2026 08:00:00 GMT</pubDate>
     <description>Muri alzati dalla pianta, finestre e porte, volumi tirati su con il mouse e piani uno sopra l&#39;altro</description>
+  </item>
+  <item>
+    <title>Arrivano i Bandi balneari</title>
+    <link>https://studioflow365.it/novita/2026-11-19-bandi-balneari/</link>
+    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-19-bandi-balneari/</guid>
+    <pubDate>Thu, 19 Nov 2026 08:00:00 GMT</pubDate>
+    <description>Le gare per stabilimenti e punti blu su mappa e calendario, con il fascicolo di ogni partecipazione</description>
   </item>
   <item>
     <title>Le cose da fare, con la spunta, e te le ricorda Flo</title>
@@ -76,13 +76,6 @@
     <description>Scrivi il nome, scegli la cartella e la scheda si compila con i suoi documenti</description>
   </item>
   <item>
-    <title>Flo riconosce i documenti arrivati e ti dice dove archiviarli</title>
-    <link>https://studioflow365.it/novita/2026-11-12-flo-smista-documenti/</link>
-    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-12-flo-smista-documenti/</guid>
-    <pubDate>Thu, 12 Nov 2026 08:00:00 GMT</pubDate>
-    <description>Visura, DURC, SOA e carta d&#39;identità abbinati alla richiesta, con le scadenze e quello che manca</description>
-  </item>
-  <item>
     <title>I moduli si compilano da soli</title>
     <link>https://studioflow365.it/novita/2026-11-12-modulistica/</link>
     <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-12-modulistica/</guid>
@@ -90,11 +83,11 @@
     <description>Deleghe, procure, i moduli della Regione Toscana e quelli del tuo Comune con i dati già presenti in StudioFlow</description>
   </item>
   <item>
-    <title>Ogni commessa ha il suo archivio documenti</title>
-    <link>https://studioflow365.it/novita/2026-11-11-archivio-documenti-commessa/</link>
-    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-11-archivio-documenti-commessa/</guid>
-    <pubDate>Wed, 11 Nov 2026 08:00:00 GMT</pubDate>
-    <description>Carichi relazioni, DWG, computi e ricevute nella commessa, in cartelle, con anteprima e versioni</description>
+    <title>Flo riconosce i documenti arrivati e ti dice dove archiviarli</title>
+    <link>https://studioflow365.it/novita/2026-11-12-flo-smista-documenti/</link>
+    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-12-flo-smista-documenti/</guid>
+    <pubDate>Thu, 12 Nov 2026 08:00:00 GMT</pubDate>
+    <description>Visura, DURC, SOA e carta d&#39;identità abbinati alla richiesta, con le scadenze e quello che manca</description>
   </item>
   <item>
     <title>Il CAD dello studio, dentro StudioFlow</title>
@@ -104,13 +97,6 @@
     <description>Disegni 2D da zero o da un DXF, con lo stesso editor delle Tavole d&#39;archivio</description>
   </item>
   <item>
-    <title>Dal preventivo accettato alla commessa, con un clic</title>
-    <link>https://studioflow365.it/novita/2026-11-11-preventivi-commessa/</link>
-    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-11-preventivi-commessa/</guid>
-    <pubDate>Wed, 11 Nov 2026 08:00:00 GMT</pubDate>
-    <description>Commessa già compilata, acconti, scadenze in Agenda e le ore stimate contro quelle segnate</description>
-  </item>
-  <item>
     <title>Ogni mattina Flo ti dice cosa c&#39;è</title>
     <link>https://studioflow365.it/novita/2026-11-11-rapporto-del-mattino-flo/</link>
     <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-11-rapporto-del-mattino-flo/</guid>
@@ -118,25 +104,25 @@
     <description>Email, PEC, agenda e attese in un rapporto sulla Scrivania, e i solleciti pronti da approvare</description>
   </item>
   <item>
+    <title>Ogni commessa ha il suo archivio documenti</title>
+    <link>https://studioflow365.it/novita/2026-11-11-archivio-documenti-commessa/</link>
+    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-11-archivio-documenti-commessa/</guid>
+    <pubDate>Wed, 11 Nov 2026 08:00:00 GMT</pubDate>
+    <description>Carichi relazioni, DWG, computi e ricevute nella commessa, in cartelle, con anteprima e versioni</description>
+  </item>
+  <item>
+    <title>Dal preventivo accettato alla commessa, con un clic</title>
+    <link>https://studioflow365.it/novita/2026-11-11-preventivi-commessa/</link>
+    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-11-preventivi-commessa/</guid>
+    <pubDate>Wed, 11 Nov 2026 08:00:00 GMT</pubDate>
+    <description>Commessa già compilata, acconti, scadenze in Agenda e le ore stimate contro quelle segnate</description>
+  </item>
+  <item>
     <title>Dalla tavola di carta al DXF</title>
     <link>https://studioflow365.it/novita/2026-11-11-tavole-archivio/</link>
     <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-11-tavole-archivio/</guid>
     <pubDate>Wed, 11 Nov 2026 08:00:00 GMT</pubDate>
     <description>Scansioni ricomposte a mosaico, pulite e in scala, con PDF e DXF pronti per il CAD</description>
-  </item>
-  <item>
-    <title>Modifica e firma i PDF senza uscire da StudioFlow</title>
-    <link>https://studioflow365.it/novita/2026-11-10-editor-pdf-firma-digitale/</link>
-    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-10-editor-pdf-firma-digitale/</guid>
-    <pubDate>Tue, 10 Nov 2026 08:00:00 GMT</pubDate>
-    <description>Scrivi, timbra, sistema le pagine e firma con la chiavetta, al posto di PDF24 e Acrobat</description>
-  </item>
-  <item>
-    <title>Preventivi inviati dalla Posta e firmati sul tablet</title>
-    <link>https://studioflow365.it/novita/2026-11-10-preventivi-invio-firma/</link>
-    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-10-preventivi-invio-firma/</guid>
-    <pubDate>Tue, 10 Nov 2026 08:00:00 GMT</pubDate>
-    <description>Il cliente firma col dito in studio, oppure rimanda il preventivo firmato per email</description>
   </item>
   <item>
     <title>Preventivi e lettere d&#39;incarico</title>
@@ -151,6 +137,20 @@
     <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-10-strumenti-pdf/</guid>
     <pubDate>Tue, 10 Nov 2026 08:00:00 GMT</pubDate>
     <description>Unisci, dividi, comprimi, OCR, oscura dati, filigrana e altro, dentro StudioFlow</description>
+  </item>
+  <item>
+    <title>Modifica e firma i PDF senza uscire da StudioFlow</title>
+    <link>https://studioflow365.it/novita/2026-11-10-editor-pdf-firma-digitale/</link>
+    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-10-editor-pdf-firma-digitale/</guid>
+    <pubDate>Tue, 10 Nov 2026 08:00:00 GMT</pubDate>
+    <description>Scrivi, timbra, sistema le pagine e firma con la chiavetta, al posto di PDF24 e Acrobat</description>
+  </item>
+  <item>
+    <title>Preventivi inviati dalla Posta e firmati sul tablet</title>
+    <link>https://studioflow365.it/novita/2026-11-10-preventivi-invio-firma/</link>
+    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-10-preventivi-invio-firma/</guid>
+    <pubDate>Tue, 10 Nov 2026 08:00:00 GMT</pubDate>
+    <description>Il cliente firma col dito in studio, oppure rimanda il preventivo firmato per email</description>
   </item>
   <item>
     <title>Cantieri piano per piano, con pilastri, travi, solai, setti e scale</title>
@@ -174,18 +174,18 @@
     <description>Nei Dati catastali dell&#39;immobile alleghi la planimetria o prepari la delega già compilata</description>
   </item>
   <item>
-    <title>Piante e sezioni dalla nuvola del laser scanner</title>
-    <link>https://studioflow365.it/novita/2026-11-05-nuvole-di-punti/</link>
-    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-05-nuvole-di-punti/</guid>
-    <pubDate>Thu, 05 Nov 2026 08:00:00 GMT</pubDate>
-    <description>Carichi le nuvole esportate dallo scanner, StudioFlow le unisce e tu ricalchi muri, porte e quote sul lucido</description>
-  </item>
-  <item>
     <title>Le email si registrano nelle commesse e nelle pratiche</title>
     <link>https://studioflow365.it/novita/2026-11-05-posta-registra-commesse/</link>
     <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-05-posta-registra-commesse/</guid>
     <pubDate>Thu, 05 Nov 2026 08:00:00 GMT</pubDate>
     <description>Un tocco su Registra, StudioFlow propone la commessa giusta e ne conserva una copia completa con gli allegati</description>
+  </item>
+  <item>
+    <title>Piante e sezioni dalla nuvola del laser scanner</title>
+    <link>https://studioflow365.it/novita/2026-11-05-nuvole-di-punti/</link>
+    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-05-nuvole-di-punti/</guid>
+    <pubDate>Thu, 05 Nov 2026 08:00:00 GMT</pubDate>
+    <description>Carichi le nuvole esportate dallo scanner, StudioFlow le unisce e tu ricalchi muri, porte e quote sul lucido</description>
   </item>
   <item>
     <title>Leggi tutta la tua posta in StudioFlow</title>
@@ -195,18 +195,18 @@
     <description>Tutte le caselle in un elenco solo, il messaggio sotto a tutta larghezza e il pulsante Stampa</description>
   </item>
   <item>
-    <title>Render IA dalle viste del modello</title>
-    <link>https://studioflow365.it/novita/2026-11-03-render-ia/</link>
-    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-03-render-ia/</guid>
-    <pubDate>Tue, 03 Nov 2026 08:00:00 GMT</pubDate>
-    <description>Carichi una vista del 3D, scegli stile e luce, e il computer dello studio la trasforma in un render fotorealistico</description>
-  </item>
-  <item>
     <title>Le tavole, come il layout del CAD</title>
     <link>https://studioflow365.it/novita/2026-11-03-tavole-stampante-virtuale/</link>
     <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-03-tavole-stampante-virtuale/</guid>
     <pubDate>Tue, 03 Nov 2026 08:00:00 GMT</pubDate>
     <description>Foto, mappe e rilievi impaginati su fogli A4-A0 con il cartiglio, pronti da stampare</description>
+  </item>
+  <item>
+    <title>Render IA dalle viste del modello</title>
+    <link>https://studioflow365.it/novita/2026-11-03-render-ia/</link>
+    <guid isPermaLink="true">https://studioflow365.it/novita/2026-11-03-render-ia/</guid>
+    <pubDate>Tue, 03 Nov 2026 08:00:00 GMT</pubDate>
+    <description>Carichi una vista del 3D, scegli stile e luce, e il computer dello studio la trasforma in un render fotorealistico</description>
   </item>
   <item>
     <title>Dai punti del GPS al terreno in 3D</title>
